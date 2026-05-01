@@ -260,7 +260,7 @@
 		}
 	};
 
-	$: if (selectedModels && chatIdProp !== '') {
+	$: if (selectedModels && $chatId !== '') {
 		saveSessionSelectedModels();
 	}
 
@@ -1077,6 +1077,8 @@
 
 	const initNewChat = async () => {
 		console.log('initNewChat');
+		// Clear $chatId before reassigning selectedModels below so the save guard suppresses writes during init.
+		await chatId.set('');
 		if ($user?.role !== 'admin' && $user?.permissions?.chat?.temporary_enforced) {
 			await temporaryChatEnabled.set(true);
 		}
@@ -1191,7 +1193,6 @@
 		autoScroll = true;
 
 		resetInput();
-		await chatId.set('');
 		await chatTitle.set('');
 
 		history = {
