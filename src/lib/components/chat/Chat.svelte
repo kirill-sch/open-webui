@@ -272,7 +272,7 @@
 		}
 	};
 
-	$: if (selectedModels && chatIdProp !== '') {
+	$: if (selectedModels && $chatId !== '') {
 		saveSessionSelectedModels();
 	}
 
